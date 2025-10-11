@@ -1,28 +1,22 @@
 // JavaScript for Vetrina per Azienda di TEST
-// Professional retro-futurism website with full functionality
+// Professional retro-futurism website functionality
 
 document.addEventListener('DOMContentLoaded', function() {
-    // Initialize all components
+    // Initialize all functionality
+    initSmoothScrolling();
     initNavigation();
     initContactForm();
     initCalendar();
-    initGallery();
-    initSmoothScrolling();
+    initGalleryScroll();
     initAnimations();
 });
 
-// Navigation functionality
-function initNavigation() {
+// Smooth scrolling for navigation
+function initSmoothScrolling() {
     const navItems = document.querySelectorAll('.nav-item');
     
     navItems.forEach((item, index) => {
         item.addEventListener('click', function() {
-            // Remove active class from all items
-            navItems.forEach(nav => nav.classList.remove('active'));
-            // Add active class to clicked item
-            this.classList.add('active');
-            
-            // Smooth scroll to corresponding section
             const sections = ['hero', 'gallery-section', 'contact-section', 'calendar-section'];
             const targetSection = document.querySelector(`.${sections[index]}`);
             
@@ -36,9 +30,42 @@ function initNavigation() {
     });
 }
 
+// Navigation highlighting
+function initNavigation() {
+    const sections = document.querySelectorAll('section');
+    const navItems = document.querySelectorAll('.nav-item');
+    
+    window.addEventListener('scroll', function() {
+        let current = '';
+        
+        sections.forEach(section => {
+            const sectionTop = section.offsetTop;
+            const sectionHeight = section.clientHeight;
+            
+            if (scrollY >= (sectionTop - 200)) {
+                current = section.getAttribute('class');
+            }
+        });
+        
+        navItems.forEach(item => {
+            item.classList.remove('active');
+        });
+        
+        if (current.includes('hero')) {
+            navItems[0].classList.add('active');
+        } else if (current.includes('gallery')) {
+            navItems[1].classList.add('active');
+        } else if (current.includes('contact')) {
+            navItems[2].classList.add('active');
+        } else if (current.includes('calendar')) {
+            navItems[3].classList.add('active');
+        }
+    });
+}
+
 // Contact form functionality
 function initContactForm() {
-    const contactForm = document.getElementById('contactForm');
+    const contactForm = document.querySelector('.contact-form');
     
     contactForm.addEventListener('submit', function(e) {
         e.preventDefault();
@@ -50,17 +77,17 @@ function initContactForm() {
         // Validate form
         if (validateForm(data)) {
             // Simulate form submission
-            showNotification('Messaggio inviato con successo! La contatteremo presto.', 'success');
+            showNotification('Richiesta inviata con successo!', 'success');
             contactForm.reset();
         } else {
-            showNotification('Per favore, compili tutti i campi obbligatori.', 'error');
+            showNotification('Per favore, compila tutti i campi obbligatori.', 'error');
         }
     });
 }
 
 // Form validation
 function validateForm(data) {
-    const requiredFields = ['name', 'email', 'message'];
+    const requiredFields = ['name', 'email', 'company', 'service', 'message'];
     
     for (let field of requiredFields) {
         if (!data[field] || data[field].trim() === '') {
@@ -88,115 +115,91 @@ function showNotification(message, type) {
     // Create notification element
     const notification = document.createElement('div');
     notification.className = `notification notification-${type}`;
-    notification.innerHTML = `
-        <div class="notification-content">
-            <i class="fas ${type === 'success' ? 'fa-check-circle' : 'fa-exclamation-circle'}"></i>
-            <span>${message}</span>
-        </div>
-    `;
+    notification.textContent = message;
     
-    // Add styles
+    // Style the notification
     notification.style.cssText = `
         position: fixed;
         top: 100px;
         right: 20px;
-        background: ${type === 'success' ? 'var(--neon-green)' : 'var(--neon-pink)'};
-        color: var(--text-dark);
-        padding: 15px 20px;
-        border-radius: 10px;
-        box-shadow: var(--shadow-neon);
+        padding: 15px 25px;
+        border-radius: 8px;
+        color: white;
+        font-weight: 600;
         z-index: 10000;
-        animation: slideIn 0.3s ease-out;
+        animation: slideInRight 0.3s ease-out;
         max-width: 300px;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
     `;
     
-    // Add animation keyframes
-    if (!document.querySelector('#notification-styles')) {
-        const style = document.createElement('style');
-        style.id = 'notification-styles';
-        style.textContent = `
-            @keyframes slideIn {
-                from { transform: translateX(100%); opacity: 0; }
-                to { transform: translateX(0); opacity: 1; }
-            }
-            .notification-content {
-                display: flex;
-                align-items: center;
-                gap: 10px;
-            }
-        `;
-        document.head.appendChild(style);
+    if (type === 'success') {
+        notification.style.background = 'linear-gradient(45deg, #00ff00, #00cc00)';
+    } else {
+        notification.style.background = 'linear-gradient(45deg, #ff0000, #cc0000)';
     }
     
     document.body.appendChild(notification);
     
     // Auto remove after 5 seconds
     setTimeout(() => {
-        notification.style.animation = 'slideIn 0.3s ease-out reverse';
-        setTimeout(() => notification.remove(), 300);
+        notification.style.animation = 'slideOutRight 0.3s ease-out';
+        setTimeout(() => {
+            if (notification.parentNode) {
+                notification.parentNode.removeChild(notification);
+            }
+        }, 300);
     }, 5000);
 }
 
 // Calendar functionality
 function initCalendar() {
+    const currentMonthElement = document.getElementById('currentMonth');
     const calendarGrid = document.getElementById('calendarGrid');
-    const monthYear = document.getElementById('monthYear');
-    const prevMonth = document.getElementById('prevMonth');
-    const nextMonth = document.getElementById('nextMonth');
     const timeGrid = document.getElementById('timeGrid');
+    const prevMonthBtn = document.getElementById('prevMonth');
+    const nextMonthBtn = document.getElementById('nextMonth');
+    const bookBtn = document.getElementById('bookAppointment');
     
     let currentDate = new Date();
     let selectedDate = null;
     let selectedTime = null;
     
-    // Time slots data
+    // Time slots
     const timeSlots = [
         '09:00', '10:00', '11:00', '12:00',
         '14:00', '15:00', '16:00', '17:00'
     ];
     
-    // Generate time slots
-    function generateTimeSlots() {
-        timeGrid.innerHTML = '';
-        timeSlots.forEach(time => {
-            const timeSlot = document.createElement('div');
-            timeSlot.className = 'time-slot';
-            timeSlot.textContent = time;
-            timeSlot.addEventListener('click', () => selectTime(timeSlot, time));
-            timeGrid.appendChild(timeSlot);
-        });
-    }
-    
-    // Select time slot
-    function selectTime(element, time) {
-        // Remove previous selection
-        document.querySelectorAll('.time-slot').forEach(slot => {
-            slot.classList.remove('selected');
-        });
-        
-        // Add selection to clicked element
-        element.classList.add('selected');
-        selectedTime = time;
-        
-        // Show confirmation
-        if (selectedDate && selectedTime) {
-            showBookingConfirmation(selectedDate, selectedTime);
-        }
-    }
-    
-    // Generate calendar
-    function generateCalendar() {
+    // Initialize calendar
+    function renderCalendar() {
         const year = currentDate.getFullYear();
         const month = currentDate.getMonth();
         
-        // Update month/year display
-        monthYear.textContent = new Date(year, month).toLocaleDateString('it-IT', {
+        currentMonthElement.textContent = new Intl.DateTimeFormat('it-IT', {
             month: 'long',
             year: 'numeric'
-        });
+        }).format(currentDate);
         
         // Clear calendar
         calendarGrid.innerHTML = '';
+        
+        // Add day headers
+        const dayHeaders = ['Dom', 'Lun', 'Mar', 'Mer', 'Gio', 'Ven', 'Sab'];
+        dayHeaders.forEach(day => {
+            const dayHeader = document.createElement('div');
+            dayHeader.className = 'calendar-day-header';
+            dayHeader.textContent = day;
+            dayHeader.style.cssText = `
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                font-weight: 700;
+                color: var(--neon-cyan);
+                text-transform: uppercase;
+                font-size: 0.9rem;
+            `;
+            calendarGrid.appendChild(dayHeader);
+        });
         
         // Get first day of month and number of days
         const firstDay = new Date(year, month, 1);
@@ -204,44 +207,31 @@ function initCalendar() {
         const daysInMonth = lastDay.getDate();
         const startingDay = firstDay.getDay();
         
-        // Day names
-        const dayNames = ['Dom', 'Lun', 'Mar', 'Mer', 'Gio', 'Ven', 'Sab'];
-        dayNames.forEach(day => {
-            const dayHeader = document.createElement('div');
-            dayHeader.className = 'calendar-day-header';
-            dayHeader.textContent = day;
-            dayHeader.style.cssText = `
-                padding: 10px;
-                text-align: center;
-                font-weight: bold;
-                color: var(--neon-cyan);
-                text-shadow: var(--shadow-neon);
-            `;
-            calendarGrid.appendChild(dayHeader);
-        });
-        
-        // Empty cells for days before month starts
+        // Add empty cells for days before month starts
         for (let i = 0; i < startingDay; i++) {
             const emptyDay = document.createElement('div');
-            emptyDay.className = 'calendar-day disabled';
+            emptyDay.className = 'calendar-day other-month';
             calendarGrid.appendChild(emptyDay);
         }
         
-        // Days of the month
+        // Add days of month
         for (let day = 1; day <= daysInMonth; day++) {
             const dayElement = document.createElement('div');
             dayElement.className = 'calendar-day';
             dayElement.textContent = day;
+            dayElement.dataset.day = day;
             
             // Check if date is in the past
-            const date = new Date(year, month, day);
             const today = new Date();
-            today.setHours(0, 0, 0, 0);
-            
-            if (date < today) {
-                dayElement.classList.add('disabled');
+            const cellDate = new Date(year, month, day);
+            if (cellDate < today.setHours(0, 0, 0, 0)) {
+                dayElement.classList.add('past');
+                dayElement.style.opacity = '0.5';
+                dayElement.style.cursor = 'not-allowed';
             } else {
-                dayElement.addEventListener('click', () => selectDate(dayElement, date));
+                dayElement.addEventListener('click', function() {
+                    selectDate(dayElement, day);
+                });
             }
             
             calendarGrid.appendChild(dayElement);
@@ -249,111 +239,128 @@ function initCalendar() {
     }
     
     // Select date
-    function selectDate(element, date) {
+    function selectDate(dayElement, day) {
         // Remove previous selection
-        document.querySelectorAll('.calendar-day').forEach(day => {
-            day.classList.remove('selected');
-        });
-        
-        // Add selection to clicked element
-        element.classList.add('selected');
-        selectedDate = date;
-        
-        // Show time slots
-        generateTimeSlots();
-        
-        // Show confirmation if time is already selected
-        if (selectedTime) {
-            showBookingConfirmation(selectedDate, selectedTime);
+        const previousSelected = document.querySelector('.calendar-day.selected');
+        if (previousSelected) {
+            previousSelected.classList.remove('selected');
         }
-    }
-    
-    // Show booking confirmation
-    function showBookingConfirmation(date, time) {
-        const dateStr = date.toLocaleDateString('it-IT', {
-            weekday: 'long',
-            year: 'numeric',
-            month: 'long',
-            day: 'numeric'
-        });
         
-        showNotification(`Prenotazione confermata per ${dateStr} alle ${time}`, 'success');
+        // Select new date
+        dayElement.classList.add('selected');
+        selectedDate = new Date(currentDate.getFullYear(), currentDate.getMonth(), day);
+        
+        // Render time slots
+        renderTimeSlots();
     }
     
-    // Event listeners for navigation
-    prevMonth.addEventListener('click', () => {
-        currentDate.setMonth(currentDate.getMonth() - 1);
-        generateCalendar();
-    });
-    
-    nextMonth.addEventListener('click', () => {
-        currentDate.setMonth(currentDate.getMonth() + 1);
-        generateCalendar();
-    });
-    
-    // Initialize calendar
-    generateCalendar();
-}
-
-// Gallery functionality
-function initGallery() {
-    const galleryItems = document.querySelectorAll('.gallery-item');
-    
-    galleryItems.forEach(item => {
-        item.addEventListener('click', function() {
-            // Add click effect
-            this.style.transform = 'scale(0.95)';
-            setTimeout(() => {
-                this.style.transform = 'scale(1.05)';
-            }, 150);
+    // Render time slots
+    function renderTimeSlots() {
+        timeGrid.innerHTML = '';
+        
+        timeSlots.forEach(time => {
+            const timeSlot = document.createElement('div');
+            timeSlot.className = 'time-slot';
+            timeSlot.textContent = time;
+            timeSlot.dataset.time = time;
             
-            // Show image details (could be expanded to a modal)
-            const overlay = this.querySelector('.gallery-overlay h3');
-            if (overlay) {
-                showNotification(`Visualizzando: ${overlay.textContent}`, 'success');
-            }
-        });
-    });
-    
-    // Pause animation on hover
-    const galleryTrack = document.querySelector('.gallery-track');
-    if (galleryTrack) {
-        galleryTrack.addEventListener('mouseenter', () => {
-            galleryTrack.style.animationPlayState = 'paused';
-        });
-        
-        galleryTrack.addEventListener('mouseleave', () => {
-            galleryTrack.style.animationPlayState = 'running';
-        });
-    }
-}
-
-// Smooth scrolling for navigation
-function initSmoothScrolling() {
-    // Add smooth scrolling to all anchor links
-    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-        anchor.addEventListener('click', function (e) {
-            e.preventDefault();
-            const target = document.querySelector(this.getAttribute('href'));
-            if (target) {
-                target.scrollIntoView({
-                    behavior: 'smooth',
-                    block: 'start'
+            // Randomly make some slots unavailable
+            if (Math.random() < 0.3) {
+                timeSlot.classList.add('unavailable');
+            } else {
+                timeSlot.addEventListener('click', function() {
+                    selectTime(timeSlot, time);
                 });
             }
+            
+            timeGrid.appendChild(timeSlot);
         });
+    }
+    
+    // Select time
+    function selectTime(timeSlot, time) {
+        // Remove previous selection
+        const previousSelected = document.querySelector('.time-slot.selected');
+        if (previousSelected) {
+            previousSelected.classList.remove('selected');
+        }
+        
+        // Select new time
+        timeSlot.classList.add('selected');
+        selectedTime = time;
+    }
+    
+    // Navigation
+    prevMonthBtn.addEventListener('click', function() {
+        currentDate.setMonth(currentDate.getMonth() - 1);
+        renderCalendar();
     });
+    
+    nextMonthBtn.addEventListener('click', function() {
+        currentDate.setMonth(currentDate.getMonth() + 1);
+        renderCalendar();
+    });
+    
+    // Book appointment
+    bookBtn.addEventListener('click', function() {
+        if (selectedDate && selectedTime) {
+            const appointmentDate = new Intl.DateTimeFormat('it-IT', {
+                weekday: 'long',
+                year: 'numeric',
+                month: 'long',
+                day: 'numeric'
+            }).format(selectedDate);
+            
+            showNotification(`Prenotazione confermata per ${appointmentDate} alle ${selectedTime}`, 'success');
+        } else {
+            showNotification('Seleziona una data e un orario per la prenotazione', 'error');
+        }
+    });
+    
+    // Initialize
+    renderCalendar();
+    renderTimeSlots();
 }
 
-// Animation effects
+// Gallery scroll functionality
+function initGalleryScroll() {
+    const galleryScroll = document.querySelector('.gallery-scroll');
+    
+    if (galleryScroll) {
+        // Pause animation on hover
+        galleryScroll.addEventListener('mouseenter', function() {
+            this.style.animationPlayState = 'paused';
+        });
+        
+        galleryScroll.addEventListener('mouseleave', function() {
+            this.style.animationPlayState = 'running';
+        });
+        
+        // Manual scroll functionality
+        let isScrolling = false;
+        
+        galleryScroll.addEventListener('scroll', function() {
+            if (!isScrolling) {
+                isScrolling = true;
+                this.style.animationPlayState = 'paused';
+                
+                setTimeout(() => {
+                    isScrolling = false;
+                    this.style.animationPlayState = 'running';
+                }, 2000);
+            }
+        });
+    }
+}
+
+// Animation on scroll
 function initAnimations() {
-    // Intersection Observer for scroll animations
     const observerOptions = {
         threshold: 0.1,
         rootMargin: '0px 0px -50px 0px'
     };
     
-    const observer = new IntersectionObserver((entries) => {
+    const observer = new IntersectionObserver(function(entries) {
         entries.forEach(entry => {
             if (entry.isIntersecting) {
                 entry.target.style.opacity = '1';
@@ -363,45 +370,54 @@ function initAnimations() {
     }, observerOptions);
     
     // Observe elements for animation
-    const animatedElements = document.querySelectorAll('.gallery-content, .contact-container, .calendar-container');
-    animatedElements.forEach(el => {
-        el.style.opacity = '0';
-        el.style.transform = 'translateY(30px)';
-        el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
-        observer.observe(el);
-    });
+    const animatedElements = document.querySelectorAll('.gallery-text, .contact-form, .calendar-container, .footer-section');
     
-    // Add hover effects to buttons
-    const buttons = document.querySelectorAll('button, .cta-button, .gallery-cta, .submit-button');
-    buttons.forEach(button => {
-        button.addEventListener('mouseenter', function() {
-            this.style.transform = 'translateY(-3px) scale(1.05)';
-        });
-        
-        button.addEventListener('mouseleave', function() {
-            this.style.transform = 'translateY(0) scale(1)';
-        });
+    animatedElements.forEach(element => {
+        element.style.opacity = '0';
+        element.style.transform = 'translateY(30px)';
+        element.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+        observer.observe(element);
     });
-    
-    // Add typing effect to hero title
-    const heroTitle = document.querySelector('.hero-title');
-    if (heroTitle) {
-        const text = heroTitle.textContent;
-        heroTitle.textContent = '';
-        let i = 0;
-        
-        const typeWriter = () => {
-            if (i < text.length) {
-                heroTitle.textContent += text.charAt(i);
-                i++;
-                setTimeout(typeWriter, 100);
-            }
-        };
-        
-        // Start typing effect after a short delay
-        setTimeout(typeWriter, 1000);
-    }
 }
+
+// Add CSS for additional animations
+const additionalStyles = `
+    @keyframes slideInRight {
+        from {
+            opacity: 0;
+            transform: translateX(50px);
+        }
+        to {
+            opacity: 1;
+            transform: translateX(0);
+        }
+    }
+    
+    @keyframes slideOutRight {
+        from {
+            opacity: 1;
+            transform: translateX(0);
+        }
+        to {
+            opacity: 0;
+            transform: translateX(50px);
+        }
+    }
+    
+    .nav-item.active i {
+        color: var(--neon-pink) !important;
+        text-shadow: 0 0 15px var(--neon-pink) !important;
+    }
+    
+    .nav-item.active span {
+        color: var(--neon-pink) !important;
+    }
+`;
+
+// Inject additional styles
+const styleSheet = document.createElement('style');
+styleSheet.textContent = additionalStyles;
+document.head.appendChild(styleSheet);
 
 // Utility functions
 function debounce(func, wait) {
@@ -416,99 +432,28 @@ function debounce(func, wait) {
     };
 }
 
-// Handle window resize
-window.addEventListener('resize', debounce(() => {
-    // Recalculate any layout-dependent features
-    const galleryTrack = document.querySelector('.gallery-track');
-    if (galleryTrack) {
-        // Restart animation to prevent layout issues
-        galleryTrack.style.animation = 'none';
-        setTimeout(() => {
-            galleryTrack.style.animation = 'scroll 30s linear infinite';
-        }, 10);
-    }
-}, 250));
+// Performance optimization
+const debouncedScroll = debounce(function() {
+    // Handle scroll events efficiently
+}, 16);
 
-// Add loading animation
-window.addEventListener('load', () => {
-    document.body.style.opacity = '0';
-    document.body.style.transition = 'opacity 0.5s ease';
-    
-    setTimeout(() => {
-        document.body.style.opacity = '1';
-    }, 100);
+window.addEventListener('scroll', debouncedScroll);
+
+// Error handling
+window.addEventListener('error', function(e) {
+    console.error('JavaScript Error:', e.error);
 });
 
-// Add keyboard navigation support
-document.addEventListener('keydown', (e) => {
-    // ESC key to close any open modals or notifications
-    if (e.key === 'Escape') {
-        const notifications = document.querySelectorAll('.notification');
-        notifications.forEach(notification => notification.remove());
-    }
-    
-    // Arrow keys for calendar navigation
-    if (e.target.classList.contains('calendar-day')) {
-        const calendarDays = Array.from(document.querySelectorAll('.calendar-day:not(.disabled)'));
-        const currentIndex = calendarDays.indexOf(e.target);
-        
-        if (e.key === 'ArrowRight' && currentIndex < calendarDays.length - 1) {
-            calendarDays[currentIndex + 1].focus();
-        } else if (e.key === 'ArrowLeft' && currentIndex > 0) {
-            calendarDays[currentIndex - 1].focus();
-        }
-    }
-});
-
-// Add touch support for mobile
-let touchStartX = 0;
-let touchEndX = 0;
-
-document.addEventListener('touchstart', (e) => {
-    touchStartX = e.changedTouches[0].screenX;
-});
-
-document.addEventListener('touchend', (e) => {
-    touchEndX = e.changedTouches[0].screenX;
-    handleSwipe();
-});
-
-function handleSwipe() {
-    const swipeThreshold = 50;
-    const diff = touchStartX - touchEndX;
-    
-    if (Math.abs(diff) > swipeThreshold) {
-        if (diff > 0) {
-            // Swipe left - could be used for gallery navigation
-            console.log('Swipe left detected');
-        } else {
-            // Swipe right - could be used for gallery navigation
-            console.log('Swipe right detected');
-        }
-    }
-}
-
-// Performance optimization: Lazy load images
-const images = document.querySelectorAll('img');
-const imageObserver = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-        if (entry.isIntersecting) {
-            const img = entry.target;
-            img.style.opacity = '0';
-            img.style.transition = 'opacity 0.3s ease';
-            
-            img.onload = () => {
-                img.style.opacity = '1';
-            };
-            
-            imageObserver.unobserve(img);
-        }
-    });
-});
-
-images.forEach(img => {
-    imageObserver.observe(img);
-});
-
-console.log('Vetrina per Azienda di TEST - Website loaded successfully!');
-console.log('Developed by Sicilean - https://www.sicilean.tech');
+// Console welcome message
+console.log(`
+╔══════════════════════════════════════════════════════════════╗
+║                    VETRINA PER AZIENDA DI TEST              ║
+║                                                              ║
+║  🧪 Test, everywhere                                         ║
+║  🎯 Testare tutto lo scibile umano                          ║
+║  ⚡ Retro-futurism design                                    ║
+║  🚀 Developed by Sicilean                                   ║
+║                                                              ║
+║  Website loaded successfully! 🎉                            ║
+╚══════════════════════════════════════════════════════════════╝
+`);
