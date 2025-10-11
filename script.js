@@ -1,5 +1,5 @@
 // JavaScript for Vetrina per Azienda di TEST
-// Professional retro-futurism website functionality
+// Professional retro-futurism website with full functionality
 
 document.addEventListener('DOMContentLoaded', function() {
     // Initialize all components
@@ -7,36 +7,33 @@ document.addEventListener('DOMContentLoaded', function() {
     initContactForm();
     initCalendar();
     initGallery();
-    initScrollEffects();
+    initSmoothScrolling();
+    initAnimations();
 });
 
 // Navigation functionality
 function initNavigation() {
     const navItems = document.querySelectorAll('.nav-item');
     
-    navItems.forEach(item => {
+    navItems.forEach((item, index) => {
         item.addEventListener('click', function() {
-            const text = this.querySelector('span').textContent.toLowerCase();
-            scrollToSection(text);
+            // Remove active class from all items
+            navItems.forEach(nav => nav.classList.remove('active'));
+            // Add active class to clicked item
+            this.classList.add('active');
+            
+            // Smooth scroll to corresponding section
+            const sections = ['hero', 'gallery-section', 'contact-section', 'calendar-section'];
+            const targetSection = document.querySelector(`.${sections[index]}`);
+            
+            if (targetSection) {
+                targetSection.scrollIntoView({
+                    behavior: 'smooth',
+                    block: 'start'
+                });
+            }
         });
     });
-}
-
-function scrollToSection(sectionName) {
-    const sections = {
-        'home': '.hero',
-        'gallery': '.gallery-section',
-        'contatti': '.contact-section',
-        'prenota': '.calendar-section'
-    };
-    
-    const targetSection = document.querySelector(sections[sectionName]);
-    if (targetSection) {
-        targetSection.scrollIntoView({
-            behavior: 'smooth',
-            block: 'start'
-        });
-    }
 }
 
 // Contact form functionality
@@ -53,90 +50,147 @@ function initContactForm() {
         // Validate form
         if (validateForm(data)) {
             // Simulate form submission
-            showNotification('Richiesta inviata con successo!', 'success');
+            showNotification('Messaggio inviato con successo! La contatteremo presto.', 'success');
             contactForm.reset();
         } else {
-            showNotification('Per favore, compila tutti i campi obbligatori.', 'error');
+            showNotification('Per favore, compili tutti i campi obbligatori.', 'error');
         }
     });
 }
 
+// Form validation
 function validateForm(data) {
-    const requiredFields = ['name', 'email', 'testType', 'message'];
-    return requiredFields.every(field => data[field] && data[field].trim() !== '');
+    const requiredFields = ['name', 'email', 'message'];
+    
+    for (let field of requiredFields) {
+        if (!data[field] || data[field].trim() === '') {
+            return false;
+        }
+    }
+    
+    // Email validation
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailRegex.test(data.email)) {
+        return false;
+    }
+    
+    return true;
 }
 
+// Notification system
 function showNotification(message, type) {
+    // Remove existing notifications
+    const existingNotification = document.querySelector('.notification');
+    if (existingNotification) {
+        existingNotification.remove();
+    }
+    
     // Create notification element
     const notification = document.createElement('div');
     notification.className = `notification notification-${type}`;
-    notification.textContent = message;
+    notification.innerHTML = `
+        <div class="notification-content">
+            <i class="fas ${type === 'success' ? 'fa-check-circle' : 'fa-exclamation-circle'}"></i>
+            <span>${message}</span>
+        </div>
+    `;
     
-    // Style the notification
+    // Add styles
     notification.style.cssText = `
         position: fixed;
         top: 100px;
         right: 20px;
-        padding: 1rem 2rem;
-        border-radius: 8px;
-        color: white;
-        font-weight: 600;
+        background: ${type === 'success' ? 'var(--neon-green)' : 'var(--neon-pink)'};
+        color: var(--text-dark);
+        padding: 15px 20px;
+        border-radius: 10px;
+        box-shadow: var(--shadow-neon);
         z-index: 10000;
-        transform: translateX(100%);
-        transition: transform 0.3s ease;
+        animation: slideIn 0.3s ease-out;
         max-width: 300px;
-        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
     `;
     
-    if (type === 'success') {
-        notification.style.background = 'linear-gradient(135deg, #00ff00, #00cc00)';
-        notification.style.border = '2px solid #00ff00';
-        notification.style.boxShadow = '0 0 20px rgba(0, 255, 0, 0.5)';
-    } else {
-        notification.style.background = 'linear-gradient(135deg, #ff0000, #cc0000)';
-        notification.style.border = '2px solid #ff0000';
-        notification.style.boxShadow = '0 0 20px rgba(255, 0, 0, 0.5)';
+    // Add animation keyframes
+    if (!document.querySelector('#notification-styles')) {
+        const style = document.createElement('style');
+        style.id = 'notification-styles';
+        style.textContent = `
+            @keyframes slideIn {
+                from { transform: translateX(100%); opacity: 0; }
+                to { transform: translateX(0); opacity: 1; }
+            }
+            .notification-content {
+                display: flex;
+                align-items: center;
+                gap: 10px;
+            }
+        `;
+        document.head.appendChild(style);
     }
     
     document.body.appendChild(notification);
     
-    // Animate in
+    // Auto remove after 5 seconds
     setTimeout(() => {
-        notification.style.transform = 'translateX(0)';
-    }, 100);
-    
-    // Remove after 5 seconds
-    setTimeout(() => {
-        notification.style.transform = 'translateX(100%)';
-        setTimeout(() => {
-            document.body.removeChild(notification);
-        }, 300);
+        notification.style.animation = 'slideIn 0.3s ease-out reverse';
+        setTimeout(() => notification.remove(), 300);
     }, 5000);
 }
 
 // Calendar functionality
 function initCalendar() {
+    const calendarGrid = document.getElementById('calendarGrid');
+    const monthYear = document.getElementById('monthYear');
+    const prevMonth = document.getElementById('prevMonth');
+    const nextMonth = document.getElementById('nextMonth');
+    const timeGrid = document.getElementById('timeGrid');
+    
     let currentDate = new Date();
     let selectedDate = null;
     let selectedTime = null;
     
-    const currentMonthElement = document.getElementById('currentMonth');
-    const calendarGrid = document.getElementById('calendarGrid');
-    const timeGrid = document.getElementById('timeGrid');
-    const prevMonthBtn = document.getElementById('prevMonth');
-    const nextMonthBtn = document.getElementById('nextMonth');
-    
-    // Available time slots
+    // Time slots data
     const timeSlots = [
         '09:00', '10:00', '11:00', '12:00',
         '14:00', '15:00', '16:00', '17:00'
     ];
     
-    function updateCalendar() {
+    // Generate time slots
+    function generateTimeSlots() {
+        timeGrid.innerHTML = '';
+        timeSlots.forEach(time => {
+            const timeSlot = document.createElement('div');
+            timeSlot.className = 'time-slot';
+            timeSlot.textContent = time;
+            timeSlot.addEventListener('click', () => selectTime(timeSlot, time));
+            timeGrid.appendChild(timeSlot);
+        });
+    }
+    
+    // Select time slot
+    function selectTime(element, time) {
+        // Remove previous selection
+        document.querySelectorAll('.time-slot').forEach(slot => {
+            slot.classList.remove('selected');
+        });
+        
+        // Add selection to clicked element
+        element.classList.add('selected');
+        selectedTime = time;
+        
+        // Show confirmation
+        if (selectedDate && selectedTime) {
+            showBookingConfirmation(selectedDate, selectedTime);
+        }
+    }
+    
+    // Generate calendar
+    function generateCalendar() {
         const year = currentDate.getFullYear();
         const month = currentDate.getMonth();
         
-        currentMonthElement.textContent = new Date(year, month).toLocaleDateString('it-IT', {
+        // Update month/year display
+        monthYear.textContent = new Date(year, month).toLocaleDateString('it-IT', {
             month: 'long',
             year: 'numeric'
         });
@@ -144,119 +198,101 @@ function initCalendar() {
         // Clear calendar
         calendarGrid.innerHTML = '';
         
-        // Add day headers
-        const dayHeaders = ['Dom', 'Lun', 'Mar', 'Mer', 'Gio', 'Ven', 'Sab'];
-        dayHeaders.forEach(day => {
-            const dayHeader = document.createElement('div');
-            dayHeader.textContent = day;
-            dayHeader.style.cssText = `
-                display: flex;
-                align-items: center;
-                justify-content: center;
-                font-weight: 700;
-                color: #00ffff;
-                text-transform: uppercase;
-                letter-spacing: 1px;
-            `;
-            calendarGrid.appendChild(dayHeader);
-        });
-        
         // Get first day of month and number of days
         const firstDay = new Date(year, month, 1);
         const lastDay = new Date(year, month + 1, 0);
         const daysInMonth = lastDay.getDate();
         const startingDay = firstDay.getDay();
         
-        // Add empty cells for days before month starts
+        // Day names
+        const dayNames = ['Dom', 'Lun', 'Mar', 'Mer', 'Gio', 'Ven', 'Sab'];
+        dayNames.forEach(day => {
+            const dayHeader = document.createElement('div');
+            dayHeader.className = 'calendar-day-header';
+            dayHeader.textContent = day;
+            dayHeader.style.cssText = `
+                padding: 10px;
+                text-align: center;
+                font-weight: bold;
+                color: var(--neon-cyan);
+                text-shadow: var(--shadow-neon);
+            `;
+            calendarGrid.appendChild(dayHeader);
+        });
+        
+        // Empty cells for days before month starts
         for (let i = 0; i < startingDay; i++) {
             const emptyDay = document.createElement('div');
-            emptyDay.className = 'calendar-day other-month';
-            emptyDay.style.opacity = '0.3';
+            emptyDay.className = 'calendar-day disabled';
             calendarGrid.appendChild(emptyDay);
         }
         
-        // Add days of month
+        // Days of the month
         for (let day = 1; day <= daysInMonth; day++) {
             const dayElement = document.createElement('div');
             dayElement.className = 'calendar-day';
             dayElement.textContent = day;
             
-            // Check if this is today
+            // Check if date is in the past
+            const date = new Date(year, month, day);
             const today = new Date();
-            if (day === today.getDate() && month === today.getMonth() && year === today.getFullYear()) {
-                dayElement.style.background = 'rgba(0, 255, 255, 0.3)';
-                dayElement.style.borderColor = '#00ffff';
-            }
+            today.setHours(0, 0, 0, 0);
             
-            // Add click handler
-            dayElement.addEventListener('click', function() {
-                // Remove previous selection
-                document.querySelectorAll('.calendar-day.selected').forEach(el => {
-                    el.classList.remove('selected');
-                });
-                
-                // Select this day
-                this.classList.add('selected');
-                selectedDate = new Date(year, month, day);
-                updateTimeSlots();
-            });
+            if (date < today) {
+                dayElement.classList.add('disabled');
+            } else {
+                dayElement.addEventListener('click', () => selectDate(dayElement, date));
+            }
             
             calendarGrid.appendChild(dayElement);
         }
     }
     
-    function updateTimeSlots() {
-        timeGrid.innerHTML = '';
-        
-        timeSlots.forEach(time => {
-            const timeSlot = document.createElement('div');
-            timeSlot.className = 'time-slot';
-            timeSlot.textContent = time;
-            
-            timeSlot.addEventListener('click', function() {
-                // Remove previous selection
-                document.querySelectorAll('.time-slot.selected').forEach(el => {
-                    el.classList.remove('selected');
-                });
-                
-                // Select this time
-                this.classList.add('selected');
-                selectedTime = time;
-                
-                // Show booking confirmation
-                if (selectedDate && selectedTime) {
-                    showBookingConfirmation();
-                }
-            });
-            
-            timeGrid.appendChild(timeSlot);
+    // Select date
+    function selectDate(element, date) {
+        // Remove previous selection
+        document.querySelectorAll('.calendar-day').forEach(day => {
+            day.classList.remove('selected');
         });
+        
+        // Add selection to clicked element
+        element.classList.add('selected');
+        selectedDate = date;
+        
+        // Show time slots
+        generateTimeSlots();
+        
+        // Show confirmation if time is already selected
+        if (selectedTime) {
+            showBookingConfirmation(selectedDate, selectedTime);
+        }
     }
     
-    function showBookingConfirmation() {
-        const dateStr = selectedDate.toLocaleDateString('it-IT', {
+    // Show booking confirmation
+    function showBookingConfirmation(date, time) {
+        const dateStr = date.toLocaleDateString('it-IT', {
             weekday: 'long',
             year: 'numeric',
             month: 'long',
             day: 'numeric'
         });
         
-        showNotification(`Prenotazione confermata per ${dateStr} alle ${selectedTime}`, 'success');
+        showNotification(`Prenotazione confermata per ${dateStr} alle ${time}`, 'success');
     }
     
-    // Event listeners
-    prevMonthBtn.addEventListener('click', function() {
+    // Event listeners for navigation
+    prevMonth.addEventListener('click', () => {
         currentDate.setMonth(currentDate.getMonth() - 1);
-        updateCalendar();
+        generateCalendar();
     });
     
-    nextMonthBtn.addEventListener('click', function() {
+    nextMonth.addEventListener('click', () => {
         currentDate.setMonth(currentDate.getMonth() + 1);
-        updateCalendar();
+        generateCalendar();
     });
     
     // Initialize calendar
-    updateCalendar();
+    generateCalendar();
 }
 
 // Gallery functionality
@@ -265,138 +301,38 @@ function initGallery() {
     
     galleryItems.forEach(item => {
         item.addEventListener('click', function() {
-            const overlay = this.querySelector('.gallery-overlay');
-            const title = overlay.querySelector('h3').textContent;
+            // Add click effect
+            this.style.transform = 'scale(0.95)';
+            setTimeout(() => {
+                this.style.transform = 'scale(1.05)';
+            }, 150);
             
-            // Create modal
-            createImageModal(this.querySelector('img').src, title);
+            // Show image details (could be expanded to a modal)
+            const overlay = this.querySelector('.gallery-overlay h3');
+            if (overlay) {
+                showNotification(`Visualizzando: ${overlay.textContent}`, 'success');
+            }
         });
     });
-}
-
-function createImageModal(imageSrc, title) {
-    // Create modal overlay
-    const modalOverlay = document.createElement('div');
-    modalOverlay.className = 'modal-overlay';
-    modalOverlay.style.cssText = `
-        position: fixed;
-        top: 0;
-        left: 0;
-        right: 0;
-        bottom: 0;
-        background: rgba(0, 0, 0, 0.9);
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        z-index: 10000;
-        opacity: 0;
-        transition: opacity 0.3s ease;
-    `;
     
-    // Create modal content
-    const modalContent = document.createElement('div');
-    modalContent.style.cssText = `
-        position: relative;
-        max-width: 90vw;
-        max-height: 90vh;
-        background: #13131f;
-        border: 2px solid #00ffff;
-        border-radius: 20px;
-        overflow: hidden;
-        box-shadow: 0 0 50px rgba(0, 255, 255, 0.5);
-        transform: scale(0.8);
-        transition: transform 0.3s ease;
-    `;
-    
-    // Create image
-    const modalImage = document.createElement('img');
-    modalImage.src = imageSrc;
-    modalImage.style.cssText = `
-        width: 100%;
-        height: auto;
-        max-height: 70vh;
-        object-fit: contain;
-    `;
-    
-    // Create title
-    const modalTitle = document.createElement('h3');
-    modalTitle.textContent = title;
-    modalTitle.style.cssText = `
-        color: #00ffff;
-        text-align: center;
-        padding: 1rem;
-        margin: 0;
-        font-size: 1.5rem;
-        text-shadow: 0 0 10px #00ffff;
-    `;
-    
-    // Create close button
-    const closeButton = document.createElement('button');
-    closeButton.innerHTML = '&times;';
-    closeButton.style.cssText = `
-        position: absolute;
-        top: 10px;
-        right: 15px;
-        background: none;
-        border: none;
-        color: #00ffff;
-        font-size: 2rem;
-        cursor: pointer;
-        z-index: 10001;
-        transition: color 0.3s ease;
-    `;
-    
-    closeButton.addEventListener('mouseenter', function() {
-        this.style.color = '#ff00ff';
-    });
-    
-    closeButton.addEventListener('mouseleave', function() {
-        this.style.color = '#00ffff';
-    });
-    
-    // Assemble modal
-    modalContent.appendChild(closeButton);
-    modalContent.appendChild(modalImage);
-    modalContent.appendChild(modalTitle);
-    modalOverlay.appendChild(modalContent);
-    document.body.appendChild(modalOverlay);
-    
-    // Animate in
-    setTimeout(() => {
-        modalOverlay.style.opacity = '1';
-        modalContent.style.transform = 'scale(1)';
-    }, 10);
-    
-    // Close modal function
-    function closeModal() {
-        modalOverlay.style.opacity = '0';
-        modalContent.style.transform = 'scale(0.8)';
-        setTimeout(() => {
-            document.body.removeChild(modalOverlay);
-        }, 300);
+    // Pause animation on hover
+    const galleryTrack = document.querySelector('.gallery-track');
+    if (galleryTrack) {
+        galleryTrack.addEventListener('mouseenter', () => {
+            galleryTrack.style.animationPlayState = 'paused';
+        });
+        
+        galleryTrack.addEventListener('mouseleave', () => {
+            galleryTrack.style.animationPlayState = 'running';
+        });
     }
-    
-    // Event listeners
-    closeButton.addEventListener('click', closeModal);
-    modalOverlay.addEventListener('click', function(e) {
-        if (e.target === modalOverlay) {
-            closeModal();
-        }
-    });
-    
-    // ESC key to close
-    document.addEventListener('keydown', function(e) {
-        if (e.key === 'Escape') {
-            closeModal();
-        }
-    });
 }
 
-// Scroll effects
-function initScrollEffects() {
-    // Smooth scrolling for anchor links
+// Smooth scrolling for navigation
+function initSmoothScrolling() {
+    // Add smooth scrolling to all anchor links
     document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-        anchor.addEventListener('click', function(e) {
+        anchor.addEventListener('click', function (e) {
             e.preventDefault();
             const target = document.querySelector(this.getAttribute('href'));
             if (target) {
@@ -407,24 +343,17 @@ function initScrollEffects() {
             }
         });
     });
-    
-    // Parallax effect for hero section
-    window.addEventListener('scroll', function() {
-        const scrolled = window.pageYOffset;
-        const hero = document.querySelector('.hero');
-        if (hero) {
-            const rate = scrolled * -0.5;
-            hero.style.transform = `translateY(${rate}px)`;
-        }
-    });
-    
-    // Intersection Observer for animations
+}
+
+// Animation effects
+function initAnimations() {
+    // Intersection Observer for scroll animations
     const observerOptions = {
         threshold: 0.1,
         rootMargin: '0px 0px -50px 0px'
     };
     
-    const observer = new IntersectionObserver(function(entries) {
+    const observer = new IntersectionObserver((entries) => {
         entries.forEach(entry => {
             if (entry.isIntersecting) {
                 entry.target.style.opacity = '1';
@@ -433,13 +362,45 @@ function initScrollEffects() {
         });
     }, observerOptions);
     
-    // Observe sections for animation
-    document.querySelectorAll('section').forEach(section => {
-        section.style.opacity = '0';
-        section.style.transform = 'translateY(30px)';
-        section.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
-        observer.observe(section);
+    // Observe elements for animation
+    const animatedElements = document.querySelectorAll('.gallery-content, .contact-container, .calendar-container');
+    animatedElements.forEach(el => {
+        el.style.opacity = '0';
+        el.style.transform = 'translateY(30px)';
+        el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+        observer.observe(el);
     });
+    
+    // Add hover effects to buttons
+    const buttons = document.querySelectorAll('button, .cta-button, .gallery-cta, .submit-button');
+    buttons.forEach(button => {
+        button.addEventListener('mouseenter', function() {
+            this.style.transform = 'translateY(-3px) scale(1.05)';
+        });
+        
+        button.addEventListener('mouseleave', function() {
+            this.style.transform = 'translateY(0) scale(1)';
+        });
+    });
+    
+    // Add typing effect to hero title
+    const heroTitle = document.querySelector('.hero-title');
+    if (heroTitle) {
+        const text = heroTitle.textContent;
+        heroTitle.textContent = '';
+        let i = 0;
+        
+        const typeWriter = () => {
+            if (i < text.length) {
+                heroTitle.textContent += text.charAt(i);
+                i++;
+                setTimeout(typeWriter, 100);
+            }
+        };
+        
+        // Start typing effect after a short delay
+        setTimeout(typeWriter, 1000);
+    }
 }
 
 // Utility functions
@@ -455,22 +416,99 @@ function debounce(func, wait) {
     };
 }
 
-// Performance optimization
-const debouncedScrollHandler = debounce(function() {
-    // Handle scroll events efficiently
-}, 16);
+// Handle window resize
+window.addEventListener('resize', debounce(() => {
+    // Recalculate any layout-dependent features
+    const galleryTrack = document.querySelector('.gallery-track');
+    if (galleryTrack) {
+        // Restart animation to prevent layout issues
+        galleryTrack.style.animation = 'none';
+        setTimeout(() => {
+            galleryTrack.style.animation = 'scroll 30s linear infinite';
+        }, 10);
+    }
+}, 250));
 
-window.addEventListener('scroll', debouncedScrollHandler);
-
-// Error handling
-window.addEventListener('error', function(e) {
-    console.error('JavaScript Error:', e.error);
-    // Could send error to analytics service
+// Add loading animation
+window.addEventListener('load', () => {
+    document.body.style.opacity = '0';
+    document.body.style.transition = 'opacity 0.5s ease';
+    
+    setTimeout(() => {
+        document.body.style.opacity = '1';
+    }, 100);
 });
 
-// Service Worker registration (for future PWA features)
-if ('serviceWorker' in navigator) {
-    window.addEventListener('load', function() {
-        // Service worker can be added here for offline functionality
-    });
+// Add keyboard navigation support
+document.addEventListener('keydown', (e) => {
+    // ESC key to close any open modals or notifications
+    if (e.key === 'Escape') {
+        const notifications = document.querySelectorAll('.notification');
+        notifications.forEach(notification => notification.remove());
+    }
+    
+    // Arrow keys for calendar navigation
+    if (e.target.classList.contains('calendar-day')) {
+        const calendarDays = Array.from(document.querySelectorAll('.calendar-day:not(.disabled)'));
+        const currentIndex = calendarDays.indexOf(e.target);
+        
+        if (e.key === 'ArrowRight' && currentIndex < calendarDays.length - 1) {
+            calendarDays[currentIndex + 1].focus();
+        } else if (e.key === 'ArrowLeft' && currentIndex > 0) {
+            calendarDays[currentIndex - 1].focus();
+        }
+    }
+});
+
+// Add touch support for mobile
+let touchStartX = 0;
+let touchEndX = 0;
+
+document.addEventListener('touchstart', (e) => {
+    touchStartX = e.changedTouches[0].screenX;
+});
+
+document.addEventListener('touchend', (e) => {
+    touchEndX = e.changedTouches[0].screenX;
+    handleSwipe();
+});
+
+function handleSwipe() {
+    const swipeThreshold = 50;
+    const diff = touchStartX - touchEndX;
+    
+    if (Math.abs(diff) > swipeThreshold) {
+        if (diff > 0) {
+            // Swipe left - could be used for gallery navigation
+            console.log('Swipe left detected');
+        } else {
+            // Swipe right - could be used for gallery navigation
+            console.log('Swipe right detected');
+        }
+    }
 }
+
+// Performance optimization: Lazy load images
+const images = document.querySelectorAll('img');
+const imageObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            const img = entry.target;
+            img.style.opacity = '0';
+            img.style.transition = 'opacity 0.3s ease';
+            
+            img.onload = () => {
+                img.style.opacity = '1';
+            };
+            
+            imageObserver.unobserve(img);
+        }
+    });
+});
+
+images.forEach(img => {
+    imageObserver.observe(img);
+});
+
+console.log('Vetrina per Azienda di TEST - Website loaded successfully!');
+console.log('Developed by Sicilean - https://www.sicilean.tech');

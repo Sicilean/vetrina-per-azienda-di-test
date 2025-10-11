@@ -6,7 +6,6 @@
     <title>Vetrina per Azienda di TEST - Test, everywhere</title>
     <link rel="stylesheet" href="styles.css">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Exo+2:wght@300;400;600&display=swap" rel="stylesheet">
 </head>
 <body>
     <!-- Header -->
@@ -25,7 +24,7 @@
                 <span>Contatti</span>
             </div>
             <div class="nav-item">
-                <i class="fas fa-calendar-alt"></i>
+                <i class="fas fa-calendar"></i>
                 <span>Prenota</span>
             </div>
         </nav>
@@ -47,43 +46,43 @@
     <!-- Gallery Section -->
     <section class="gallery-section">
         <div class="gallery-content">
-            <div class="gallery-text">
-                <h2>I Nostri Test</h2>
-                <p>Ogni aspetto della realtà umana viene sottoposto al nostro rigoroso processo di testing. Dalla tecnologia più avanzata ai concetti più astratti, nulla sfugge al nostro controllo di qualità.</p>
-                <p>La nostra competenza al 10/10 garantisce risultati precisi e affidabili per ogni test eseguito.</p>
-                <button class="gallery-cta">Scopri i Test</button>
-            </div>
-            <div class="gallery-container">
-                <div class="gallery-track">
-                    <div class="gallery-item">
-                        <img src="https://images.unsplash.com/photo-1555949963-aa79dcee981c?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Test 1">
-                        <div class="gallery-overlay">
-                            <h3>Test Tecnologico</h3>
-                        </div>
+            <h2 class="gallery-title">I Nostri Test</h2>
+            <p class="gallery-description">
+                La nostra competenza nel testare ogni aspetto del sapere umano è riconosciuta a livello internazionale. 
+                Utilizziamo metodologie avanzate e tecnologie all'avanguardia per garantire risultati precisi e affidabili.
+            </p>
+            <button class="gallery-cta">Scopri di Più</button>
+        </div>
+        <div class="gallery-container">
+            <div class="gallery-track">
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1559757148-5c350d0d3c56?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Test di laboratorio">
+                    <div class="gallery-overlay">
+                        <h3>Test di Laboratorio</h3>
                     </div>
-                    <div class="gallery-item">
-                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Test 2">
-                        <div class="gallery-overlay">
-                            <h3>Test Umano</h3>
-                        </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Analisi dati">
+                    <div class="gallery-overlay">
+                        <h3>Analisi Dati</h3>
                     </div>
-                    <div class="gallery-item">
-                        <img src="https://images.unsplash.com/photo-1518709268805-4e9042af2176?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Test 3">
-                        <div class="gallery-overlay">
-                            <h3>Test Laboratorio</h3>
-                        </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Ricerca avanzata">
+                    <div class="gallery-overlay">
+                        <h3>Ricerca Avanzata</h3>
                     </div>
-                    <div class="gallery-item">
-                        <img src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Test 4">
-                        <div class="gallery-overlay">
-                            <h3>Test Analisi</h3>
-                        </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Controllo qualità">
+                    <div class="gallery-overlay">
+                        <h3>Controllo Qualità</h3>
                     </div>
-                    <div class="gallery-item">
-                        <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Test 5">
-                        <div class="gallery-overlay">
-                            <h3>Test Dati</h3>
-                        </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1518709268805-4e9042af2176?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Tecnologie innovative">
+                    <div class="gallery-overlay">
+                        <h3>Tecnologie Innovative</h3>
                     </div>
                 </div>
             </div>
@@ -93,10 +92,14 @@
     <!-- Contact Form Section -->
     <section class="contact-section">
         <div class="contact-container">
-            <h2>Contattaci per il Tuo Test</h2>
+            <h2 class="contact-title">Contattaci</h2>
+            <p class="contact-description">
+                Desidera ricevere maggiori informazioni sui nostri servizi di testing? 
+                Compili il modulo sottostante e La contatteremo al più presto.
+            </p>
             <form class="contact-form" id="contactForm">
                 <div class="form-group">
-                    <label for="name">Nome Completo</label>
+                    <label for="name">Nome e Cognome</label>
                     <input type="text" id="name" name="name" required>
                 </div>
                 <div class="form-group">
@@ -108,21 +111,10 @@
                     <input type="text" id="company" name="company">
                 </div>
                 <div class="form-group">
-                    <label for="testType">Tipo di Test</label>
-                    <select id="testType" name="testType" required>
-                        <option value="">Seleziona un tipo di test</option>
-                        <option value="tecnologico">Test Tecnologico</option>
-                        <option value="umano">Test Umano</option>
-                        <option value="laboratorio">Test Laboratorio</option>
-                        <option value="analisi">Test Analisi</option>
-                        <option value="dati">Test Dati</option>
-                    </select>
-                </div>
-                <div class="form-group">
                     <label for="message">Messaggio</label>
                     <textarea id="message" name="message" rows="5" required></textarea>
                 </div>
-                <button type="submit" class="submit-button">Invia Richiesta</button>
+                <button type="submit" class="submit-button">Invia Messaggio</button>
             </form>
         </div>
     </section>
@@ -130,21 +122,24 @@
     <!-- Calendar Section -->
     <section class="calendar-section">
         <div class="calendar-container">
-            <h2>Prenota il Tuo Prossimo Testing</h2>
+            <h2 class="calendar-title">Prenota il Tuo Prossimo Testing</h2>
+            <p class="calendar-description">
+                Selezioni la data e l'orario più conveniente per il Suo appuntamento di testing.
+            </p>
             <div class="calendar-wrapper">
                 <div class="calendar-header">
-                    <button id="prevMonth" class="calendar-nav">
+                    <button class="calendar-nav" id="prevMonth">
                         <i class="fas fa-chevron-left"></i>
                     </button>
-                    <h3 id="currentMonth"></h3>
-                    <button id="nextMonth" class="calendar-nav">
+                    <h3 class="calendar-month-year" id="monthYear"></h3>
+                    <button class="calendar-nav" id="nextMonth">
                         <i class="fas fa-chevron-right"></i>
                     </button>
                 </div>
                 <div class="calendar-grid" id="calendarGrid">
                     <!-- Calendar will be generated by JavaScript -->
                 </div>
-                <div class="time-slots">
+                <div class="time-slots" id="timeSlots">
                     <h4>Orari Disponibili</h4>
                     <div class="time-grid" id="timeGrid">
                         <!-- Time slots will be generated by JavaScript -->
@@ -158,28 +153,25 @@
     <footer class="footer">
         <div class="footer-content">
             <div class="footer-section">
-                <h3>Vetrina per Azienda di TEST</h3>
+                <h3>Azienda Test SRL</h3>
                 <p>Testare tutto lo scibile umano</p>
-                <p><strong>Test, everywhere</strong></p>
+                <p>Test, everywhere</p>
             </div>
             <div class="footer-section">
                 <h4>Contatti</h4>
                 <p>Email: info@aziendatest.it</p>
-                <p>Tel: +39 123 456 7890</p>
+                <p>Telefono: +39 02 1234567</p>
             </div>
             <div class="footer-section">
                 <h4>Servizi</h4>
-                <ul>
-                    <li>Test Tecnologici</li>
-                    <li>Test Umani</li>
-                    <li>Test di Laboratorio</li>
-                    <li>Analisi Dati</li>
-                </ul>
+                <p>Testing Completo</p>
+                <p>Analisi Dati</p>
+                <p>Controllo Qualità</p>
             </div>
         </div>
         <div class="footer-bottom">
             <p>&copy; 2024 Azienda Test SRL. Tutti i diritti riservati.</p>
-            <p>Developed by <a href="https://www.sicilean.tech" target="_blank" rel="noopener">Sicilean</a></p>
+            <p>Developed by <a href="https://www.sicilean.tech" target="_blank">Sicilean</a></p>
         </div>
     </footer>
 
