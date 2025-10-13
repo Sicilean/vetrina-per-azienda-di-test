@@ -4,192 +4,141 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Vetrina per Azienda di TEST - Test, everywhere</title>
+    <meta name="description" content="Vetrina professionale per Azienda Test SRL - Test, everywhere">
     <link rel="stylesheet" href="styles.css">
-    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Exo+2:wght@300;400;600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
 </head>
 <body>
-    <!-- Header -->
-    <header class="header">
-        <nav class="nav-container">
-            <div class="nav-item">
-                <i class="fas fa-home"></i>
-                <span>Home</span>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <h2>Azienda Test SRL</h2>
             </div>
-            <div class="nav-item">
-                <i class="fas fa-images"></i>
-                <span>Gallery</span>
+            <div class="nav-menu">
+                <a href="#home" class="nav-link">
+                    <i class="fas fa-home"></i>
+                    <span>Home</span>
+                </a>
+                <a href="#gallery" class="nav-link">
+                    <i class="fas fa-images"></i>
+                    <span>Gallery</span>
+                </a>
+                <a href="#contatti" class="nav-link">
+                    <i class="fas fa-envelope"></i>
+                    <span>Contatti</span>
+                </a>
             </div>
-            <div class="nav-item">
-                <i class="fas fa-envelope"></i>
-                <span>Contatti</span>
-            </div>
-            <div class="nav-item">
-                <i class="fas fa-calendar-alt"></i>
-                <span>Prenota</span>
-            </div>
-        </nav>
-    </header>
-
-    <!-- Hero Section -->
-    <section class="hero">
-        <div class="hero-content">
-            <div class="hero-text">
-                <h1 class="hero-title">Vetrina per Azienda di TEST</h1>
-                <p class="hero-subtitle">Test, everywhere</p>
-                <p class="hero-description">Testare tutto lo scibile umano con competenza e precisione assoluta</p>
-                <button class="cta-button">Inizia il Test</button>
-            </div>
-            <div class="hero-image">
-                <div class="hero-placeholder">
-                    <i class="fas fa-flask"></i>
-                    <p>Immagine Stock</p>
-                </div>
+            <div class="hamburger">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
             </div>
         </div>
-        <div class="hero-bg-effects">
-            <div class="neon-line"></div>
-            <div class="neon-line"></div>
-            <div class="neon-line"></div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-container">
+            <div class="hero-content">
+                <h1 class="hero-title">Test, everywhere</h1>
+                <p class="hero-subtitle">Soluzioni professionali per le Sue esigenze di testing e qualità</p>
+                <div class="hero-buttons">
+                    <a href="#gallery" class="btn btn-primary">Scopri i Nostri Servizi</a>
+                    <a href="#contatti" class="btn btn-secondary">Contattaci</a>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <div class="neomorphic-card">
+                    <i class="fas fa-cogs"></i>
+                </div>
+            </div>
         </div>
     </section>
 
     <!-- Gallery Section -->
-    <section class="gallery-section">
+    <section id="gallery" class="gallery">
         <div class="container">
-            <div class="gallery-content">
-                <div class="gallery-text">
-                    <h2 class="section-title">I Nostri Test</h2>
-                    <p class="section-description">
-                        Ogni test è progettato con precisione scientifica per garantire risultati affidabili. 
-                        La nostra competenza nel campo del testing ci permette di offrire soluzioni complete 
-                        per ogni esigenza aziendale.
-                    </p>
-                    <button class="cta-button">Scopri di Più</button>
-                </div>
-                <div class="gallery-container">
-                    <div class="gallery-scroll">
-                        <div class="gallery-item">
-                            <div class="gallery-placeholder">
-                                <i class="fas fa-microscope"></i>
-                                <p>Test di Laboratorio</p>
-                            </div>
-                        </div>
-                        <div class="gallery-item">
-                            <div class="gallery-placeholder">
-                                <i class="fas fa-chart-line"></i>
-                                <p>Analisi Dati</p>
-                            </div>
-                        </div>
-                        <div class="gallery-item">
-                            <div class="gallery-placeholder">
-                                <i class="fas fa-cogs"></i>
-                                <p>Test Meccanici</p>
-                            </div>
-                        </div>
-                        <div class="gallery-item">
-                            <div class="gallery-placeholder">
-                                <i class="fas fa-shield-alt"></i>
-                                <p>Test di Sicurezza</p>
-                            </div>
-                        </div>
-                        <div class="gallery-item">
-                            <div class="gallery-placeholder">
-                                <i class="fas fa-atom"></i>
-                                <p>Test Chimici</p>
-                            </div>
-                        </div>
-                        <div class="gallery-item">
-                            <div class="gallery-placeholder">
-                                <i class="fas fa-laptop-code"></i>
-                                <p>Test Software</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
+            <h2 class="section-title">La Nostra Gallery</h2>
+            <p class="section-subtitle">Esempi dei Nostri Progetti e Competenze</p>
+            
+            <div class="gallery-filters">
+                <button class="filter-btn active" data-filter="all">Tutti</button>
+                <button class="filter-btn" data-filter="testing">Testing</button>
+                <button class="filter-btn" data-filter="qualita">Qualità</button>
+                <button class="filter-btn" data-filter="automazione">Automazione</button>
+            </div>
+
+            <div class="masonry-gallery" id="masonry-gallery">
+                <!-- Gallery items will be dynamically generated -->
             </div>
         </div>
     </section>
 
-    <!-- Contact Form Section -->
-    <section class="contact-section">
+    <!-- Contact Section -->
+    <section id="contatti" class="contact">
         <div class="container">
             <h2 class="section-title">Contattaci</h2>
-            <p class="section-description">Richiedi informazioni sui nostri servizi di testing</p>
+            <p class="section-subtitle">Siamo a Sua disposizione per qualsiasi informazione</p>
             
-            <form class="contact-form">
-                <div class="form-group">
-                    <label for="name">Nome Completo</label>
-                    <input type="text" id="name" name="name" required>
-                </div>
-                
-                <div class="form-group">
-                    <label for="email">Email</label>
-                    <input type="email" id="email" name="email" required>
-                </div>
-                
-                <div class="form-group">
-                    <label for="company">Azienda</label>
-                    <input type="text" id="company" name="company" required>
-                </div>
-                
-                <div class="form-group">
-                    <label for="phone">Telefono</label>
-                    <input type="tel" id="phone" name="phone">
-                </div>
-                
-                <div class="form-group">
-                    <label for="service">Tipo di Test</label>
-                    <select id="service" name="service" required>
-                        <option value="">Seleziona un servizio</option>
-                        <option value="laboratorio">Test di Laboratorio</option>
-                        <option value="meccanici">Test Meccanici</option>
-                        <option value="sicurezza">Test di Sicurezza</option>
-                        <option value="software">Test Software</option>
-                        <option value="chimici">Test Chimici</option>
-                        <option value="altro">Altro</option>
-                    </select>
-                </div>
-                
-                <div class="form-group">
-                    <label for="message">Messaggio</label>
-                    <textarea id="message" name="message" rows="5" required></textarea>
-                </div>
-                
-                <button type="submit" class="cta-button">Invia Richiesta</button>
-            </form>
-        </div>
-    </section>
-
-    <!-- Calendar Booking Section -->
-    <section class="calendar-section">
-        <div class="container">
-            <h2 class="section-title">Prenota il Tuo Test</h2>
-            <p class="section-description">Scegli la data e l'ora per il tuo prossimo testing</p>
-            
-            <div class="calendar-container">
-                <div class="calendar-header">
-                    <button class="calendar-nav" id="prevMonth">
-                        <i class="fas fa-chevron-left"></i>
-                    </button>
-                    <h3 id="currentMonth"></h3>
-                    <button class="calendar-nav" id="nextMonth">
-                        <i class="fas fa-chevron-right"></i>
-                    </button>
-                </div>
-                
-                <div class="calendar-grid" id="calendarGrid">
-                    <!-- Calendar will be generated by JavaScript -->
-                </div>
-                
-                <div class="time-slots">
-                    <h4>Orari Disponibili</h4>
-                    <div class="time-grid" id="timeGrid">
-                        <!-- Time slots will be generated by JavaScript -->
+            <div class="contact-content">
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <div>
+                            <h3>Indirizzo</h3>
+                            <p>Via del Test, 123<br>00100 Roma, Italia</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-phone"></i>
+                        <div>
+                            <h3>Telefono</h3>
+                            <p>+39 06 1234 5678</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-envelope"></i>
+                        <div>
+                            <h3>Email</h3>
+                            <p>info@aziendatest.it</p>
+                        </div>
                     </div>
                 </div>
-                
-                <button class="cta-button" id="bookAppointment">Conferma Prenotazione</button>
+
+                <form class="contact-form" id="contact-form">
+                    <div class="form-group">
+                        <label for="nome">Nome *</label>
+                        <input type="text" id="nome" name="nome" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="cognome">Cognome *</label>
+                        <input type="text" id="cognome" name="cognome" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="eta">Età *</label>
+                        <input type="number" id="eta" name="eta" min="18" max="100" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="email">Email *</label>
+                        <input type="email" id="email" name="email" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="telefono">Telefono</label>
+                        <input type="tel" id="telefono" name="telefono">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="messaggio">Messaggio *</label>
+                        <textarea id="messaggio" name="messaggio" rows="5" required></textarea>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary">Invia Messaggio</button>
+                </form>
             </div>
         </div>
     </section>
@@ -198,33 +147,21 @@
     <footer class="footer">
         <div class="container">
             <div class="footer-content">
-                <div class="footer-section">
+                <div class="footer-info">
                     <h3>Azienda Test SRL</h3>
-                    <p>Testare tutto lo scibile umano</p>
                     <p>Test, everywhere</p>
                 </div>
-                
-                <div class="footer-section">
-                    <h4>Servizi</h4>
-                    <ul>
-                        <li>Test di Laboratorio</li>
-                        <li>Test Meccanici</li>
-                        <li>Test di Sicurezza</li>
-                        <li>Test Software</li>
-                    </ul>
+                <div class="footer-links">
+                    <a href="#home">Home</a>
+                    <a href="#gallery">Gallery</a>
+                    <a href="#contatti">Contatti</a>
                 </div>
-                
-                <div class="footer-section">
-                    <h4>Contatti</h4>
-                    <p>Email: info@aziendatest.it</p>
-                    <p>Telefono: +39 123 456 7890</p>
-                    <p>Indirizzo: Via Test 123, Milano</p>
+                <div class="footer-developer">
+                    <p>Developed by <a href="https://www.sicilean.tech" target="_blank" rel="noopener">Sicilean</a></p>
                 </div>
             </div>
-            
             <div class="footer-bottom">
                 <p>&copy; 2024 Azienda Test SRL. Tutti i diritti riservati.</p>
-                <p>Developed by <a href="https://www.sicilean.tech" target="_blank">Sicilean</a></p>
             </div>
         </div>
     </footer>
