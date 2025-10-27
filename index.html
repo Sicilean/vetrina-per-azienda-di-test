@@ -3,33 +3,46 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Vetrina per Azienda di TEST - Test, everywhere</title>
-    <meta name="description" content="Vetrina professionale per Azienda Test SRL - Test, everywhere">
+    <title>Vetrina per Azienda di TEST - Azienda Test SRL</title>
+    <meta name="description" content="Sito web professionale per Azienda Test SRL - Vetrina aziendale moderna e responsive">
     <link rel="stylesheet" href="styles.css">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 </head>
 <body>
     <!-- Navigation -->
-    <nav class="navbar">
+    <nav class="navbar" id="navbar">
         <div class="nav-container">
             <div class="nav-logo">
                 <h2>Azienda Test SRL</h2>
             </div>
-            <div class="nav-menu">
-                <a href="#home" class="nav-link">
-                    <i class="fas fa-home"></i>
-                    <span>Home</span>
-                </a>
-                <a href="#gallery" class="nav-link">
-                    <i class="fas fa-images"></i>
-                    <span>Gallery</span>
-                </a>
-                <a href="#contatti" class="nav-link">
-                    <i class="fas fa-envelope"></i>
-                    <span>Contatti</span>
-                </a>
-            </div>
-            <div class="hamburger">
+            <ul class="nav-menu" id="nav-menu">
+                <li class="nav-item">
+                    <a href="#home" class="nav-link">
+                        <i class="fas fa-home"></i>
+                        <span>Home</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#gallery" class="nav-link">
+                        <i class="fas fa-images"></i>
+                        <span>Gallery</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#about" class="nav-link">
+                        <i class="fas fa-info-circle"></i>
+                        <span>Chi Siamo</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#contact" class="nav-link">
+                        <i class="fas fa-envelope"></i>
+                        <span>Contatti</span>
+                    </a>
+                </li>
+            </ul>
+            <div class="nav-toggle" id="nav-toggle">
                 <span class="bar"></span>
                 <span class="bar"></span>
                 <span class="bar"></span>
@@ -41,16 +54,66 @@
     <section id="home" class="hero">
         <div class="hero-container">
             <div class="hero-content">
-                <h1 class="hero-title">Test, everywhere</h1>
-                <p class="hero-subtitle">Soluzioni professionali per le Sue esigenze di testing e qualità</p>
+                <h1 class="hero-title">Benvenuti in Azienda Test SRL</h1>
+                <p class="hero-subtitle">La vostra vetrina digitale per il successo aziendale</p>
                 <div class="hero-buttons">
-                    <a href="#gallery" class="btn btn-primary">Scopri i Nostri Servizi</a>
-                    <a href="#contatti" class="btn btn-secondary">Contattaci</a>
+                    <a href="#gallery" class="btn btn-primary">
+                        <i class="fas fa-images"></i>
+                        Esplora Gallery
+                    </a>
+                    <a href="#contact" class="btn btn-secondary">
+                        <i class="fas fa-phone"></i>
+                        Contattaci
+                    </a>
                 </div>
             </div>
-            <div class="hero-visual">
-                <div class="neomorphic-card">
-                    <i class="fas fa-cogs"></i>
+            <div class="hero-image">
+                <div class="hero-card neomorphic">
+                    <i class="fas fa-building"></i>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about">
+        <div class="container">
+            <div class="section-header">
+                <h2>Chi Siamo</h2>
+                <p>La nostra storia e i nostri valori</p>
+            </div>
+            <div class="about-content">
+                <div class="about-text">
+                    <h3>La Nostra Missione</h3>
+                    <p>Da oltre 10 anni, Azienda Test SRL si distingue nel settore per la qualità dei nostri servizi e l'attenzione al cliente. Siamo specializzati in soluzioni innovative che aiutano le aziende a crescere e prosperare nel mercato moderno.</p>
+                    <div class="features">
+                        <div class="feature">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Qualità garantita</span>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-users"></i>
+                            <span>Team esperto</span>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-rocket"></i>
+                            <span>Innovazione costante</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="about-stats">
+                    <div class="stat neomorphic">
+                        <h3>500+</h3>
+                        <p>Clienti soddisfatti</p>
+                    </div>
+                    <div class="stat neomorphic">
+                        <h3>10+</h3>
+                        <p>Anni di esperienza</p>
+                    </div>
+                    <div class="stat neomorphic">
+                        <h3>99%</h3>
+                        <p>Soddisfazione clienti</p>
+                    </div>
                 </div>
             </div>
         </div>
@@ -59,85 +122,82 @@
     <!-- Gallery Section -->
     <section id="gallery" class="gallery">
         <div class="container">
-            <h2 class="section-title">La Nostra Gallery</h2>
-            <p class="section-subtitle">Esempi dei Nostri Progetti e Competenze</p>
-            
+            <div class="section-header">
+                <h2>La Nostra Gallery</h2>
+                <p>Scopri i nostri progetti e risultati</p>
+            </div>
             <div class="gallery-filters">
                 <button class="filter-btn active" data-filter="all">Tutti</button>
-                <button class="filter-btn" data-filter="testing">Testing</button>
-                <button class="filter-btn" data-filter="qualita">Qualità</button>
-                <button class="filter-btn" data-filter="automazione">Automazione</button>
+                <button class="filter-btn" data-filter="progetti">Progetti</button>
+                <button class="filter-btn" data-filter="team">Team</button>
+                <button class="filter-btn" data-filter="uffici">Uffici</button>
             </div>
-
-            <div class="masonry-gallery" id="masonry-gallery">
-                <!-- Gallery items will be dynamically generated -->
+            <div class="gallery-grid" id="gallery-grid">
+                <!-- Le immagini verranno caricate dinamicamente via JavaScript -->
             </div>
         </div>
     </section>
 
     <!-- Contact Section -->
-    <section id="contatti" class="contact">
+    <section id="contact" class="contact">
         <div class="container">
-            <h2 class="section-title">Contattaci</h2>
-            <p class="section-subtitle">Siamo a Sua disposizione per qualsiasi informazione</p>
-            
+            <div class="section-header">
+                <h2>Contattaci</h2>
+                <p>Hai domande? Siamo qui per aiutarti</p>
+            </div>
             <div class="contact-content">
                 <div class="contact-info">
-                    <div class="contact-item">
+                    <div class="contact-item neomorphic">
                         <i class="fas fa-map-marker-alt"></i>
                         <div>
-                            <h3>Indirizzo</h3>
-                            <p>Via del Test, 123<br>00100 Roma, Italia</p>
+                            <h4>Indirizzo</h4>
+                            <p>Via Roma 123, 00100 Roma, Italia</p>
                         </div>
                     </div>
-                    <div class="contact-item">
+                    <div class="contact-item neomorphic">
                         <i class="fas fa-phone"></i>
                         <div>
-                            <h3>Telefono</h3>
+                            <h4>Telefono</h4>
                             <p>+39 06 1234 5678</p>
                         </div>
                     </div>
-                    <div class="contact-item">
+                    <div class="contact-item neomorphic">
                         <i class="fas fa-envelope"></i>
                         <div>
-                            <h3>Email</h3>
+                            <h4>Email</h4>
                             <p>info@aziendatest.it</p>
                         </div>
                     </div>
                 </div>
-
-                <form class="contact-form" id="contact-form">
+                <form class="contact-form neomorphic" id="contact-form">
                     <div class="form-group">
-                        <label for="nome">Nome *</label>
-                        <input type="text" id="nome" name="nome" required>
+                        <label for="name">Nome Completo *</label>
+                        <input type="text" id="name" name="name" required>
                     </div>
-                    
-                    <div class="form-group">
-                        <label for="cognome">Cognome *</label>
-                        <input type="text" id="cognome" name="cognome" required>
-                    </div>
-                    
-                    <div class="form-group">
-                        <label for="eta">Età *</label>
-                        <input type="number" id="eta" name="eta" min="18" max="100" required>
-                    </div>
-                    
                     <div class="form-group">
                         <label for="email">Email *</label>
                         <input type="email" id="email" name="email" required>
                     </div>
-                    
                     <div class="form-group">
-                        <label for="telefono">Telefono</label>
-                        <input type="tel" id="telefono" name="telefono">
+                        <label for="age">Età *</label>
+                        <input type="number" id="age" name="age" min="18" max="100" required>
                     </div>
-                    
                     <div class="form-group">
-                        <label for="messaggio">Messaggio *</label>
-                        <textarea id="messaggio" name="messaggio" rows="5" required></textarea>
+                        <label for="phone">Telefono</label>
+                        <input type="tel" id="phone" name="phone">
                     </div>
-                    
-                    <button type="submit" class="btn btn-primary">Invia Messaggio</button>
+                    <div class="form-group">
+                        <label for="subject">Oggetto *</label>
+                        <input type="text" id="subject" name="subject" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="message">Messaggio *</label>
+                        <textarea id="message" name="message" rows="5" required></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-paper-plane"></i>
+                        Invia Messaggio
+                    </button>
                 </form>
             </div>
         </div>
@@ -147,21 +207,29 @@
     <footer class="footer">
         <div class="container">
             <div class="footer-content">
-                <div class="footer-info">
+                <div class="footer-section">
                     <h3>Azienda Test SRL</h3>
-                    <p>Test, everywhere</p>
+                    <p>La vostra vetrina digitale per il successo aziendale</p>
                 </div>
-                <div class="footer-links">
-                    <a href="#home">Home</a>
-                    <a href="#gallery">Gallery</a>
-                    <a href="#contatti">Contatti</a>
+                <div class="footer-section">
+                    <h4>Link Utili</h4>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#about">Chi Siamo</a></li>
+                        <li><a href="#gallery">Gallery</a></li>
+                        <li><a href="#contact">Contatti</a></li>
+                    </ul>
                 </div>
-                <div class="footer-developer">
-                    <p>Developed by <a href="https://www.sicilean.tech" target="_blank" rel="noopener">Sicilean</a></p>
+                <div class="footer-section">
+                    <h4>Contatti</h4>
+                    <p>Via Roma 123, 00100 Roma</p>
+                    <p>+39 06 1234 5678</p>
+                    <p>info@aziendatest.it</p>
                 </div>
             </div>
             <div class="footer-bottom">
                 <p>&copy; 2024 Azienda Test SRL. Tutti i diritti riservati.</p>
+                <p>Developed by <a href="https://www.sicilean.tech" target="_blank" rel="noopener">Sicilean</a></p>
             </div>
         </div>
     </footer>
